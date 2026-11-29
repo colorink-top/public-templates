@@ -160,6 +160,38 @@ const outlines = [
         "title": "Back cover template"
     },
     {
+        "headLevel": 4,
+        "link": "xsjtempoutline://n21",
+        "page": 3,
+        "sectionLevel": 4,
+        "tag": "H4",
+        "title": "Do not allowed conversion of a local file to read in other local files, unless"
+    },
+    {
+        "headLevel": 5,
+        "link": "xsjtempoutline://n21",
+        "page": 3,
+        "sectionLevel": 5,
+        "tag": "H5",
+        "title": "Set the starting page number (default 0)"
+    },
+    {
+        "headLevel": 6,
+        "link": "xsjtempoutline://n21",
+        "page": 3,
+        "sectionLevel": 6,
+        "tag": "H6",
+        "title": "Stop slow running javascripts (default)"
+    },
+    {
+        "headLevel": 7,
+        "link": "xsjtempoutline://n21",
+        "page": 3,
+        "sectionLevel": 7,
+        "tag": "H7",
+        "title": "Set viewport size if you have custom scrollbars or css attribute overflow to emulate window size"
+    },
+    {
         "headLevel": 1,
         "link": "xsjtempoutline://n22",
         "page": 4,

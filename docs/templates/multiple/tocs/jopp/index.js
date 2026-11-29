@@ -43,14 +43,30 @@ const generatorTocHtmlFn = (outlines)=>{
 
 const getDefaultMargin = (val)=> val || 60
 
+const disableALinkEventFn = ()=>{
+  document.querySelector('.toc-container').addEventListener('click', function(event) {
+    // 检查被点击的元素或其父级元素是否为 <a> 标签
+    const link = event.target.closest('a');
+    
+    if (link) {
+      // 阻止默认的页面跳转或锚点滚动行为
+      event.preventDefault();
+      // 阻止事件继续冒泡和触发其他监听器（彻底“不做任何事情”）
+      event.stopImmediatePropagation();
+    }
+  }, true); 
+}
+
+disableALinkEventFn();
+
 window.joppInit = async (opts=demoData) => {
   console.log(opts)
   const { documentInfo, pdfInfo } = opts;
-  const { outlines, width, height, margin } = pdfInfo
+  const { headerTitle='Table of Contents', outlines, width, height, margin } = pdfInfo
 
   const tocHtml = generatorTocHtmlFn(outlines);
   const htmlStr = `
-       <div class="jopp-toc-title"></div>
+       <div class="jopp-toc-title" data-content="${escapeHTML(headerTitle)}"></div>
        <div class="jopp-toc-content">
        ${tocHtml}
        </div>

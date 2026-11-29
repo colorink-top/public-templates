@@ -23,7 +23,7 @@ body,
 
 }
 .jopp-toc-title:before {
-  content: 'table of contents';
+  content: attr(data-content);
   background: #f4ecec;
   border-image: url(./border.png) 450 / 30px stretch;
   padding: 10px 20px;

@@ -73,7 +73,9 @@ function initGUI(){
     hideFooter: !!options.hideFooter,
     selectFont: ()=>{
       selectLocalFontFn(optionsParams.letter).then((fontFamily)=>{
-        fontFamilyController.setValue(fontFamily);
+        if (fontFamily) {
+          fontFamilyController.setValue(fontFamily);
+        }
       })
     },
     resetDefault: ()=>{

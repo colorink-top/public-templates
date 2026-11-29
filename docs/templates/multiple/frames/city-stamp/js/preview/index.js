@@ -4,7 +4,15 @@ import { initPreviewCssFn } from './css.js'
 import { demoData } from "../../../demo-data.js";
 import { uploadStampFn, setDefaultStampIdFn, getDefaultStampIdFn } from '../stamp.js'
 
-const stampExamples = {}
+const stampExamples = {
+  "London Big Ben": {url: "./imgs/stamp_1.png"},
+  "United Kingdon": {url: "./imgs/stamp_2.png"},
+  "Paris": {url: "./imgs/stamp_3.png"},
+  "Japan": {url: "./imgs/stamp_4.png"},
+  "Thailand": {url: "./imgs/stamp_5.png"},
+  "Pisa": {url: "./imgs/stamp_6.png"},
+  "New York": {url: "./imgs/stamp_7.png"}
+}
 
 const initOpts = demoData
 
