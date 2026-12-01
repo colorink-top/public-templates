@@ -11,9 +11,15 @@ export const defaultWatermarkOptions = {
   angle: 45,
   x: 0,
   y: 0,
+  hideHeader: false,
   headerLeft: '{{section1}}',
+  headerCenter: '',
+  headerRight: '',
+  hideFooter: false,
   footerLeft: '<a href="{{url}}">{{hostname}}</a>',
+  footerCenter: '',
   footerRight: '{{sitePage}}/{{sitePages}}',
+  hideSaveDate: false
 }
 
 export const saveOptionsFn = (options)=>{

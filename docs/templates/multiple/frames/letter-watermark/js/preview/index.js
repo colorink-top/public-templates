@@ -94,6 +94,8 @@ function initGUI(){
     },
     resetDefault: ()=>{
       Object.assign(optionsParams, defaultWatermarkOptions, {name: 'Letter Watermark'})
+      initHeaderUI(optionsParams.hideHeader);
+      initFooterUI(options.hideFooter);
       applyJoppInit();
       const controllers = gui.controllersRecursive()
       controllers.forEach((c)=> c.updateDisplay())
@@ -170,6 +172,17 @@ function initGUI(){
   const fcUI = gui.add(optionsParams, 'footerCenter').onChange(applyJoppInit)
   const frUI = gui.add(optionsParams, 'footerRight').onChange(applyJoppInit)
   initFooterUI(optionsParams.hideFooter)
+
+  const helperGUI = gui.addFolder('Helper')
+  const openSource = ()=>{
+    const aEl = document.createElement('a')
+    aEl.target = '_blank'
+    aEl.href = 'https://github.com/colorink-top/public-templates/tree/master/docs/templates/multiple/frames/letter-watermark'
+    aEl.click();
+  }
+  helperGUI.add({ sourceCode: openSource}, 'sourceCode').name('Source Code')
+  helperGUI.add({ supportVariable: openSource}, 'supportVariable').name('Support variables')
+  helperGUI.close()
 
   gui.add(optionsParams, 'resetDefault')
   gui.add(optionsParams, 'downloadJSON')
