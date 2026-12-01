@@ -1,7 +1,7 @@
 
 ## Preview 
 
-![Preview](https://pages.colorink.top/templates/multiple/frames/letter-watermark/index.html?joppPageVersion=1&joppPreview=true)
+[Preview](https://pages.colorink.top/templates/multiple/frames/letter-watermark/index.html?joppPageVersion=1&joppPreview=true)
 
 
 ## Generated PDF Preview
