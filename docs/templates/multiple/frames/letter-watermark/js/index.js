@@ -1,6 +1,11 @@
 import { demoData } from "../../demo-data.js";
 import { defaultWatermarkOptions, getOptionsFn } from './options.js'
 
+_.templateSettings = {
+  escape: /\{\{(.+?)\}\}/g,
+  // 禁用默认的 interpolate 匹配，防止冲突（用了一个永不匹配的正则）
+};
+
 window.joppInit = async (opts = demoData) => {
   console.log(opts)
   const { pdfInfo, documentInfo, templateInfo={} } = opts
@@ -44,13 +49,32 @@ window.joppInit = async (opts = demoData) => {
       case "content": {
         contentPageNum++
         pageEl.classList.add('content-page-container');
-        const sectionEl = pageEl.querySelector('.header .section');
-        sectionEl.innerText = page?.section1 || '';
-        const hostnameEl = pageEl.querySelector('.footer .hostname a');
-        hostnameEl.innerText = documentInfo.hostname;
-        hostnameEl.href = documentInfo.url;
-        const pageNumEl = pageEl.querySelector('.footer .page-num');
-        pageNumEl.innerText = `${contentPageNum}/${totalContentPage}`;
+        const varMap = {
+          headerLeft: '.header .left',
+          headerCenter: '.header .center',
+          headerRight: '.header .right',
+          footerLeft: '.footer .left',
+          footerCenter: '.footer .center',
+          footerRight: '.footer .right',
+        }
+        Object.keys(varMap).forEach((_key)=>{
+          const targetSelector = varMap[_key];
+          const targetEl = pageEl.querySelector(targetSelector);
+          const targetTemplate = _.template(watermarkOpts[_key] || '');
+
+          const targetCtx = {
+            ...documentInfo,
+            ...page,
+            sitePage: contentPageNum,
+            sitePages: totalContentPage,
+            date: now.toLocaleDateString(),
+            isoDate: now.toLocaleDateString('sv-SE'),
+            datetime: now.toLocaleString(),
+            isoDatetime: now.toISOString()
+          }
+          const targetStr = targetTemplate(targetCtx);
+          targetEl.innerHTML = targetStr
+        })
         const dateEl = pageEl.querySelector('.footer .date');
         dateEl.innerText = now.toString();
         const createdWithEl = pageEl.querySelector('.created-with')

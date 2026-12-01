@@ -24,8 +24,15 @@ function refreshJoppInitJSON(){
       x: optionsParams.x,
       y: optionsParams.y,
       hideSaveDate: optionsParams.hideSaveDate,
+      saveDateStr: optionsParams.saveDateStr,
       hideHeader: optionsParams.hideHeader,
-      hideFooter: optionsParams.hideFooter
+      headerLeft: optionsParams.headerLeft,
+      headerCenter: optionsParams.headerCenter,
+      headerRight: optionsParams.headerRight,
+      hideFooter: optionsParams.hideFooter,
+      footerLeft: optionsParams.footerLeft,
+      footerCenter: optionsParams.footerCenter,
+      footerRight: optionsParams.footerRight,
     }
   })
   return initOpts
@@ -69,8 +76,15 @@ function initGUI(){
     x: parseInt(options.x) || 0,
     y: parseInt(options.y) || 0,
     hideSaveDate: !!options.hideSaveDate,
+    saveDateStr: options.saveDateStr || '',
     hideHeader: !!options.hideHeader,
+    headerLeft: options.headerLeft || '',
+    headerCenter: options.headerCenter || '',
+    headerRight: options.headerRight || '',
     hideFooter: !!options.hideFooter,
+    footerLeft: options.footerLeft || '',
+    footerCenter: options.footerCenter || '',
+    footerRight: options.footerRight || '',
     selectFont: ()=>{
       selectLocalFontFn(optionsParams.letter).then((fontFamily)=>{
         if (fontFamily) {
@@ -109,8 +123,54 @@ function initGUI(){
   gui.add(optionsParams, 'x', -50, 50, 1).onChange(applyJoppInit)
   gui.add(optionsParams, 'y', -50, 50, 1).onChange(applyJoppInit)
   gui.add(optionsParams, 'hideSaveDate').onChange(applyJoppInit)
-  gui.add(optionsParams, 'hideHeader').onChange(applyJoppInit)
-  gui.add(optionsParams, 'hideFooter').onChange(applyJoppInit)
+
+  //const saveDateUI = gui.add(optionsParams, 'saveDateStr')
+  //saveDateUI.onChange(applyJoppInit)
+
+  const initHeaderUI = (_val)=>{
+    if (_val){
+      hlUI.hide()
+      hcUI.hide()
+      hrUI.hide()
+    } else {
+      hlUI.show()
+      hcUI.show()
+      hrUI.show()
+    }
+  }
+
+  gui.add(optionsParams, 'hideHeader').onChange((_val)=>{
+    initHeaderUI();
+    applyJoppInit()
+  })
+  const hlUI = gui.add(optionsParams, 'headerLeft')
+  const hcUI = gui.add(optionsParams, 'headerCenter')
+  const hrUI = gui.add(optionsParams, 'headerRight')
+  initHeaderUI(optionsParams.hideHeader)
+
+
+
+
+  const initFooterUI = (_val)=>{
+    if (_val){
+      flUI.hide()
+      fcUI.hide()
+      frUI.hide()
+    } else {
+      flUI.show()
+      fcUI.show()
+      frUI.show()
+    }
+  }
+  gui.add(optionsParams, 'hideFooter').onChange((_val)=>{
+    initFooterUI(_val);
+    applyJoppInit();
+  })
+  const flUI = gui.add(optionsParams, 'footerLeft')
+  const fcUI = gui.add(optionsParams, 'footerCenter')
+  const frUI = gui.add(optionsParams, 'footerRight')
+  initFooterUI(optionsParams.hideFooter)
+
   gui.add(optionsParams, 'resetDefault')
   gui.add(optionsParams, 'downloadJSON')
 }

@@ -10,7 +10,10 @@ export const defaultWatermarkOptions = {
   color: 'black',
   angle: 45,
   x: 0,
-  y: 0
+  y: 0,
+  headerLeft: '{{section1}}',
+  footerLeft: '<a href="{{url}}">{{hostname}}</a>',
+  footerRight: '{{sitePage}}/{{sitePages}}',
 }
 
 export const saveOptionsFn = (options)=>{
