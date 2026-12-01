@@ -140,12 +140,12 @@ function initGUI(){
   }
 
   gui.add(optionsParams, 'hideHeader').onChange((_val)=>{
-    initHeaderUI();
+    initHeaderUI(_val);
     applyJoppInit()
   })
-  const hlUI = gui.add(optionsParams, 'headerLeft')
-  const hcUI = gui.add(optionsParams, 'headerCenter')
-  const hrUI = gui.add(optionsParams, 'headerRight')
+  const hlUI = gui.add(optionsParams, 'headerLeft').onChange(applyJoppInit)
+  const hcUI = gui.add(optionsParams, 'headerCenter').onChange(applyJoppInit)
+  const hrUI = gui.add(optionsParams, 'headerRight').onChange(applyJoppInit)
   initHeaderUI(optionsParams.hideHeader)
 
 
@@ -166,9 +166,9 @@ function initGUI(){
     initFooterUI(_val);
     applyJoppInit();
   })
-  const flUI = gui.add(optionsParams, 'footerLeft')
-  const fcUI = gui.add(optionsParams, 'footerCenter')
-  const frUI = gui.add(optionsParams, 'footerRight')
+  const flUI = gui.add(optionsParams, 'footerLeft').onChange(applyJoppInit)
+  const fcUI = gui.add(optionsParams, 'footerCenter').onChange(applyJoppInit)
+  const frUI = gui.add(optionsParams, 'footerRight').onChange(applyJoppInit)
   initFooterUI(optionsParams.hideFooter)
 
   gui.add(optionsParams, 'resetDefault')

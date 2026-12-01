@@ -59,6 +59,7 @@ a{
   align-items: end;
   margin: 0 var(--marginRight) 0 var(--marginLeft);
   padding: 5px 10px;
+  justify-content: space-between;
 }
 
 .single-line-text {
