@@ -3,6 +3,15 @@
 
 ![Preview](https://pages.colorink.top/templates/multiple/frames/letter-watermark/index.html?joppPageVersion=1&joppPreview=true)
 
+
+## Generated PDF Preview
+
+https://en.wikipedia.org/wiki/Large_language_model
+
+PDF without a template ([before](./assets/before.pdf))
+PDF with a template ([after](./assets/after.pdf))
+
+
 ## Supported Variables
 
 ### Basic & Page Information
